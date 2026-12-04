@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const originalFetch = window.fetch.bind(window);
   const msg = 'Login, cadastro e pedidos exigem o servidor C# e o SQL Server em execucao local.';
   try { localStorage.removeItem('usuarioLogado'); } catch (_) {}
@@ -16,8 +16,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     const aviso = document.createElement('div');
     aviso.style.cssText = 'background:#191225;color:#e5d9ff;text-align:center;padding:8px 12px;font:13px Arial,sans-serif;';
-    aviso.textContent = 'Catálogo publicado a partir do SQL Server. Estoque não atualizado em tempo real.';
-    document.body.insertBefore(aviso,document.body.firstChild);
+    aviso.textContent = 'CatÃ¡logo publicado a partir do SQL Server. Estoque nÃ£o atualizado em tempo real.';
+    
     if (/\/(entrar|minha-conta|meus-pedidos)\.html$/i.test(location.pathname)) {
       aviso.textContent = msg;
       document.querySelectorAll('input, textarea, select').forEach(el => { el.disabled = true; });
