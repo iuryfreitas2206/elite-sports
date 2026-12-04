@@ -11,4 +11,6 @@ public class ProdutoConsulta
 
     public string? Imagem { get; set; }
     public string Categoria { get; set; } = string.Empty;
+    // Variações reais do catálogo, consultadas no SQL Server.
+    public List<ProdutoVariacao> Variacoes { get; set; } = new();
 }

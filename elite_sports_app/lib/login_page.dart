@@ -1,3 +1,4 @@
+import 'api_config.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -16,7 +17,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   final loginEmailController = TextEditingController();
   final loginSenhaController = TextEditingController();
@@ -93,7 +94,13 @@ class _LoginPageState extends State<LoginPage> {
         }
 
         // Salva o usuário no dispositivo
-        await SessaoUsuario.salvar(Map<String, dynamic>.from(usuario));
+        final token = dados['access_token']?.toString();
+        final expira = dados['expires_at']?.toString();
+        if (token == null || token.isEmpty || expira == null) {
+          mostrarMensagem('O servidor não retornou uma sessão válida.');
+          return;
+        }
+        await SessaoUsuario.salvarLogin(Map<String, dynamic>.from(usuario), token, expira);
 
         if (!mounted) return;
 
@@ -107,7 +114,7 @@ class _LoginPageState extends State<LoginPage> {
         );
 
         // Volta para a tela inicial informando que fez login
-        Navigator.of(context).popUntil((rota) => rota.isFirst);
+        Navigator.of(context).pop(true);
       } else {
         mostrarMensagem(
           dados['mensagem']?.toString() ?? 'E-mail ou senha incorretos.',
@@ -294,7 +301,7 @@ class _LoginPageState extends State<LoginPage> {
       filled: true,
       fillColor: const Color(0xFF111116),
 
-      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
 
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(15),
@@ -340,7 +347,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
 
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
       ],
     );
   }
@@ -381,16 +388,16 @@ class _LoginPageState extends State<LoginPage> {
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(
               horizontal: celular ? 16 : 24,
-              vertical: 30,
+              vertical: 12,
             ),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 540),
+                constraints: const BoxConstraints(maxWidth: 440),
                 child: Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(
-                    horizontal: celular ? 22 : 44,
-                    vertical: 36,
+                    horizontal: celular ? 20 : 28,
+                    vertical: 20,
                   ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF111116),
@@ -408,8 +415,8 @@ class _LoginPageState extends State<LoginPage> {
                               children: [
                                 Image.asset(
                                   'assets/img/logo.png',
-                                  width: 42,
-                                  height: 42,
+                                  width: 34,
+                                  height: 34,
                                 ),
                                 const SizedBox(width: 12),
                                 const Text.rich(
@@ -426,7 +433,7 @@ class _LoginPageState extends State<LoginPage> {
                                     ],
                                   ),
                                   style: TextStyle(
-                                    fontSize: 26,
+                                    fontSize: 23,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -436,7 +443,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
 
-                      const SizedBox(height: 35),
+                      const SizedBox(height: 18),
 
                       Container(
                         padding: const EdgeInsets.all(5),
@@ -459,7 +466,7 @@ class _LoginPageState extends State<LoginPage> {
                                       ? roxo
                                       : Colors.transparent,
                                   foregroundColor: Colors.white,
-                                  minimumSize: const Size.fromHeight(48),
+                                  minimumSize: const Size.fromHeight(44),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -483,7 +490,7 @@ class _LoginPageState extends State<LoginPage> {
                                       ? roxo
                                       : Colors.transparent,
                                   foregroundColor: Colors.white,
-                                  minimumSize: const Size.fromHeight(48),
+                                  minimumSize: const Size.fromHeight(44),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -495,12 +502,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
 
-                      const SizedBox(height: 35),
+                      const SizedBox(height: 18),
 
                       if (modoLogin) construirLogin() else construirCadastro(),
 
                       if (mensagem.isNotEmpty) ...[
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 8),
                         Center(
                           child: Text(
                             mensagem,
@@ -534,7 +541,7 @@ class _LoginPageState extends State<LoginPage> {
             'Bem-vindo de volta',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 28,
+              fontSize: 24,
               fontWeight: FontWeight.w900,
               color: Colors.white,
             ),
@@ -551,7 +558,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
 
-        const SizedBox(height: 30),
+        const SizedBox(height: 16),
 
         campo(
           label: 'E-mail',
@@ -585,7 +592,7 @@ class _LoginPageState extends State<LoginPage> {
 
         SizedBox(
           width: double.infinity,
-          height: 54,
+          height: 46,
           child: FilledButton(
             onPressed: carregando ? null : fazerLogin,
             style: FilledButton.styleFrom(
@@ -604,11 +611,11 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
 
         SizedBox(
           width: double.infinity,
-          height: 54,
+          height: 46,
           child: OutlinedButton(
             onPressed: () async {
               final resultado = await Navigator.push<String>(
@@ -652,7 +659,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
 
         Center(
           child: Wrap(
@@ -691,7 +698,7 @@ class _LoginPageState extends State<LoginPage> {
             'Criar conta',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 28,
+              fontSize: 24,
               fontWeight: FontWeight.w900,
               color: Colors.white,
             ),
@@ -708,7 +715,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
 
-        const SizedBox(height: 30),
+        const SizedBox(height: 16),
 
         campo(
           label: 'Nome',
@@ -777,7 +784,7 @@ class _LoginPageState extends State<LoginPage> {
 
         SizedBox(
           width: double.infinity,
-          height: 54,
+          height: 46,
           child: FilledButton(
             onPressed: carregando ? null : cadastrarUsuario,
             style: FilledButton.styleFrom(

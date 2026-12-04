@@ -1,3 +1,4 @@
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -15,7 +16,7 @@ class MinhaContaPage extends StatefulWidget {
 }
 
 class _MinhaContaPageState extends State<MinhaContaPage> {
-  static const _apiBase = 'https://elite-sports-production.up.railway.app';
+  static const _apiBase = ApiConfig.baseUrl;
 
   static const _fundo = Color(0xFF0D0D12);
   static const _topo = Color(0xFF0B0B0F);
@@ -88,7 +89,7 @@ class _MinhaContaPageState extends State<MinhaContaPage> {
       final id = Uri.encodeComponent(sessao['id_usuario'].toString());
 
       final resposta = await http
-          .get(Uri.parse('$_apiBase/api/usuarios/$id'))
+          .get(Uri.parse('$_apiBase/api/usuarios/$id'), headers: await SessaoUsuario.headers())
           .timeout(const Duration(seconds: 20));
 
       if (!mounted) return;
@@ -186,7 +187,7 @@ class _MinhaContaPageState extends State<MinhaContaPage> {
       final resposta = await http
           .put(
             Uri.parse('$_apiBase/api/usuarios/$id'),
-            headers: {'Content-Type': 'application/json; charset=UTF-8'},
+            headers: await SessaoUsuario.headers(),
             body: jsonEncode({'nome': nome, 'telefone': telefone}),
           )
           .timeout(const Duration(seconds: 20));

@@ -1,3 +1,5 @@
+import 'cabecalho_loja.dart';
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -19,7 +21,7 @@ class ProdutoPage extends StatefulWidget {
 
 class _ProdutoPageState extends State<ProdutoPage> {
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   static const String chaveCarrinho = 'carrinho_flutter_v1';
 
@@ -802,15 +804,7 @@ class _ProdutoPageState extends State<ProdutoPage> {
 
     return Scaffold(
       backgroundColor: fundo,
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF09090B),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Elite Sports — Produto',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-        ),
-      ),
+      appBar: const CabecalhoLoja(mostrarMenu: true),
       body: SafeArea(
         child: carregando
             ? const Center(child: CircularProgressIndicator(color: roxo))

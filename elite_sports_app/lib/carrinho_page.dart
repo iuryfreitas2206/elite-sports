@@ -1,3 +1,5 @@
+import 'cabecalho_loja.dart';
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -49,7 +51,7 @@ class CarrinhoPage extends StatefulWidget {
 
 class _CarrinhoPageState extends State<CarrinhoPage> {
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   static const Color fundo = Color(0xFF0D0D12);
   static const Color card = Color(0xFF17171C);
@@ -564,11 +566,11 @@ class _CarrinhoPageState extends State<CarrinhoPage> {
 
       final corpo = {'id_usuario': idUsuario, 'itens': itensPedido};
 
-      // 5. REGISTRAR PEDIDO NO MYSQL
+      // 5. REGISTRAR PEDIDO NO SQL SERVER
       final resposta = await http
           .post(
             Uri.parse('$apiBase/api/pedidos'),
-            headers: {'Content-Type': 'application/json; charset=UTF-8'},
+            headers: await SessaoUsuario.headers(),
             body: jsonEncode(corpo),
           )
           .timeout(const Duration(seconds: 25));
@@ -781,18 +783,9 @@ class _CarrinhoPageState extends State<CarrinhoPage> {
 
     return Scaffold(
       backgroundColor: fundo,
-      appBar: AppBar(
-        title: const Text('Elite Sports — Carrinho'),
-        backgroundColor: const Color(0xFF09090B),
-        foregroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        actions: [
-          IconButton(
-            tooltip: 'Atualizar preços e estoque',
-            onPressed: carregando || gravando ? null : carregarCarrinho,
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
+      appBar: CabecalhoLoja(
+        noCarrinho: true,
+        atualizar: carregando || gravando ? null : carregarCarrinho,
       ),
       body: carregando
           ? const Center(child: CircularProgressIndicator(color: roxo))

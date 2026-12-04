@@ -1,3 +1,4 @@
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -51,7 +52,7 @@ class _HomePageState extends State<HomePage> {
   static const Color roxoClaro = Color(0xFFA855F7);
 
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   final PageController _bannerController = PageController();
   final TextEditingController _buscaController = TextEditingController();
@@ -173,24 +174,24 @@ class _HomePageState extends State<HomePage> {
   // ==========================================
   // ABRIR MINHA CONTA
   // ==========================================
-
   Future<void> _abrirConta() async {
-    // Se ainda não fez login, abre a tela de login.
+    // Se o usuário não estiver logado
     if (_usuarioLogado == null) {
       await _abrirLogin();
 
-      if (!mounted || _usuarioLogado == null) {
-        return;
-      }
+      if (!mounted) return;
+
+      // Permanece na tela principal após o login
+      return;
     }
 
-    // Abre a página Minha Conta.
+    // Se já estiver logado, permite acessar Minha Conta
     await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => const MinhaContaPage()),
     );
 
-    // Atualiza os dados ao voltar.
+    // Atualiza a sessão ao voltar
     if (mounted) {
       await _carregarSessao();
     }
@@ -282,7 +283,7 @@ class _HomePageState extends State<HomePage> {
     if (celular) {
       return Container(
         color: preto,
-        padding: const EdgeInsets.fromLTRB(18, 15, 18, 15),
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
         child: Row(
           children: [
             _logo(tamanhoLogo: 34, tamanhoTexto: 20),
@@ -297,11 +298,11 @@ class _HomePageState extends State<HomePage> {
 
     return Container(
       width: double.infinity,
-      constraints: const BoxConstraints(minHeight: 72),
+      constraints: const BoxConstraints(minHeight: 60),
       color: preto,
       padding: EdgeInsets.symmetric(
         horizontal: desktop ? MediaQuery.sizeOf(context).width * .05 : 25,
-        vertical: 14,
+        vertical: 8,
       ),
       child: Row(
         children: [
@@ -528,7 +529,7 @@ class _HomePageState extends State<HomePage> {
     const itens = ['Início', 'Camisetas', 'Shorts', 'Acessórios'];
 
     return Container(
-      height: 54,
+      height: 48,
       width: double.infinity,
       decoration: const BoxDecoration(
         color: Color(0xFF101013),
@@ -583,7 +584,7 @@ class _HomePageState extends State<HomePage> {
         }
       },
       child: Container(
-        height: 54,
+        height: 48,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           border: ativo

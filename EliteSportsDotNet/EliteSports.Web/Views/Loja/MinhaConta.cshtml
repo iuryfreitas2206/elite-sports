@@ -1,0 +1,143 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minha Conta - Elite Sports</title>
+
+    <!-- Link para o CSS da página -->
+    <link rel="stylesheet" href="/style.css" />
+
+    <!-- Link para os ícones RemixIcon -->
+    <link
+      href="@("https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css")"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Container geral da área da conta -->
+    <div class="painel-conta">
+      <!-- Cabeçalho superior com nome do usuário -->
+      <header class="painel-topo">
+        <div class="painel-usuario">
+          <i class="ri-user-line"></i>
+          <strong id="nomeTopo">Usuário</strong>
+        </div>
+
+        <!-- Botões de navegação no topo -->
+        <div class="painel-acoes-topo">
+          <span onclick="history.back()">
+            <i class="ri-arrow-left-line"></i> Voltar
+          </span>
+
+          <span onclick="window.location.href = 'index.html'">
+            <i class="ri-home-line"></i> Início
+          </span>
+        </div>
+      </header>
+
+      <!-- Conteúdo principal -->
+      <div class="painel-layout">
+        <!-- Menu lateral -->
+        <aside class="painel-menu">
+          <!-- Link ativo para Minha Conta -->
+          <a href="minha-conta.html" class="menu-conta ativo">
+            <i class="ri-user-line"></i>
+            Minha conta
+          </a>
+
+          <!-- Link para Meus Pedidos -->
+          <a href="meus-pedidos.html" class="menu-conta">
+            <i class="ri-shopping-bag-line"></i>
+            Meus pedidos
+          </a>
+
+          <!-- Botão de sair da conta -->
+          <button class="btn-sair-conta" onclick="sairConta()">
+            <i class="ri-logout-box-line"></i>
+            Sair da conta
+          </button>
+        </aside>
+
+        <!-- Área principal da tela -->
+        <main class="painel-conteudo">
+          <div class="painel-cabecalho">
+            <div>
+              <h1>Minha conta</h1>
+              <p>Veja e edite suas informações pessoais.</p>
+            </div>
+
+            <!-- Botão para liberar edição dos dados -->
+            <button class="btn-editar" onclick="editarDados()">
+              <i class="ri-pencil-line"></i>
+              Editar dados
+            </button>
+          </div>
+
+          <!-- Card com os dados do usuário -->
+          <section class="dados-card">
+            <div class="linha-dado">
+              <div class="icone-dado">
+                <i class="ri-user-line"></i>
+              </div>
+              <div>
+                <strong>Nome</strong>
+                <input type="text" id="perfilNome" disabled />
+              </div>
+            </div>
+
+            <div class="linha-dado">
+              <div class="icone-dado">
+                <i class="ri-mail-line"></i>
+              </div>
+              <div>
+                <strong>E-mail</strong>
+                <input type="text" id="perfilEmail" disabled />
+              </div>
+            </div>
+
+            <div class="linha-dado">
+              <div class="icone-dado">
+                <i class="ri-bank-card-line"></i>
+              </div>
+              <div>
+                <strong>CPF</strong>
+                <input type="text" id="perfilCPF" disabled />
+              </div>
+            </div>
+
+            <div class="linha-dado">
+              <div class="icone-dado">
+                <i class="ri-phone-line"></i>
+              </div>
+              <div>
+                <strong>Telefone</strong>
+                <input
+                  type="text"
+                  id="perfilTelefone"
+                  disabled
+                  placeholder="Adicionar telefone"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- Botão para salvar alterações -->
+          <button
+            id="btnSalvarDados"
+            class="btn-salvar-dados"
+            onclick="salvarDados()"
+            style="display: none"
+          >
+            Salvar alterações
+          </button>
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/loja-minha-conta-1.js"></script>
+  </body>
+</html>

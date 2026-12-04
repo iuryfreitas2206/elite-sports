@@ -1,0 +1,25 @@
+
+      .pagina-acessorios .produto-catalogo-info {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+      }
+
+      /* Espaço entre preço e botão */
+
+      .pagina-acessorios .btn-ver-produto {
+        margin-top: 32px !important;
+      }
+
+      /* Mantém os nomes alinhados */
+
+      .pagina-acessorios .produto-catalogo-info h2 {
+        margin-bottom: 6px;
+      }
+
+      /* Remove margem que pode interferir no preço */
+
+      .pagina-acessorios .produto-preco {
+        margin-bottom: 0 !important;
+      }
+    

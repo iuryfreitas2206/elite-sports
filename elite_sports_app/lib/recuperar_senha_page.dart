@@ -1,3 +1,4 @@
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -16,7 +17,7 @@ class RecuperarSenhaPage extends StatefulWidget {
 
 class _RecuperarSenhaPageState extends State<RecuperarSenhaPage> {
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   static const Color roxo = Color(0xFF822CFF);
   static const Color painel = Color(0xFF111116);

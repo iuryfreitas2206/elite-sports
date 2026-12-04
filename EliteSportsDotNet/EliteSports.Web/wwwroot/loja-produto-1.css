@@ -1,0 +1,627 @@
+
+      /* =========================================================
+   PÁGINA DE PRODUTO
+========================================================= */
+
+      body.pagina-produto {
+        margin: 0;
+        min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+
+        background: #0d0d12;
+        color: #ffffff;
+      }
+
+      /* =========================================================
+   MENU
+========================================================= */
+
+      .pagina-produto .menu {
+        border-bottom: 1px solid #24242d;
+      }
+
+      /* =========================================================
+   ÁREA PRINCIPAL
+========================================================= */
+
+      .pagina-produto .produto-page {
+        width: min(1280px, calc(100% - 50px));
+
+        margin: 55px auto 35px;
+
+        display: grid;
+
+        grid-template-columns:
+          minmax(0, 1.05fr)
+          minmax(380px, 0.95fr);
+
+        gap: 50px;
+
+        align-items: stretch;
+      }
+
+      /* =========================================================
+   GALERIA
+========================================================= */
+
+      .pagina-produto .galeria-produto {
+        min-width: 0;
+      }
+
+      .pagina-produto .imagem-principal-box {
+        height: 610px;
+
+        background: radial-gradient(
+          circle at center,
+          #242430 0%,
+          #17171e 65%,
+          #131319 100%
+        );
+
+        border: 1px solid #30303b;
+
+        border-radius: 24px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 35px;
+
+        overflow: hidden;
+
+        position: relative;
+      }
+
+      .pagina-produto .imagem-principal-box::before {
+        content: "";
+
+        position: absolute;
+
+        width: 280px;
+        height: 280px;
+
+        border-radius: 50%;
+
+        background: rgba(124, 44, 255, 0.12);
+
+        filter: blur(90px);
+
+        bottom: -110px;
+        right: -80px;
+
+        pointer-events: none;
+      }
+
+      .pagina-produto #imagem-principal {
+        width: 100%;
+        height: 100%;
+
+        max-width: 560px;
+        max-height: 550px;
+
+        object-fit: contain;
+
+        position: relative;
+
+        z-index: 1;
+
+        transition: transform 0.25s ease;
+      }
+
+      .pagina-produto #imagem-principal:hover {
+        transform: scale(1.025);
+      }
+
+      /* =========================================================
+   MINIATURAS
+========================================================= */
+
+      .pagina-produto .miniaturas-produto {
+        display: flex;
+
+        justify-content: center;
+
+        gap: 14px;
+
+        margin-top: 18px;
+      }
+
+      .pagina-produto .miniaturas-produto img {
+        width: 90px;
+        height: 90px;
+
+        object-fit: contain;
+
+        background: #18181f;
+
+        border: 2px solid #2c2c36;
+
+        border-radius: 14px;
+
+        padding: 8px;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .pagina-produto .miniaturas-produto img:hover {
+        transform: translateY(-3px);
+
+        border-color: #7130d9;
+      }
+
+      .pagina-produto .miniaturas-produto img.ativa {
+        border-color: #8b2cff;
+
+        box-shadow:
+          0 0 0 1px #8b2cff,
+          0 0 20px rgba(139, 44, 255, 0.18);
+      }
+
+      /* =========================================================
+   CARD DE INFORMAÇÕES
+========================================================= */
+
+      .pagina-produto .produto-info-card {
+        background: linear-gradient(145deg, #191920, #141419);
+
+        border: 1px solid #30303a;
+
+        border-radius: 24px;
+
+        padding: 45px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+      }
+
+      /* CATEGORIA */
+
+      .pagina-produto .produto-categoria {
+        color: #9c42ff;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 12px;
+      }
+
+      /* NOME */
+
+      .pagina-produto #nome {
+        margin: 0;
+
+        color: #ffffff;
+
+        font-size: clamp(32px, 4vw, 48px);
+
+        line-height: 1.05;
+
+        letter-spacing: -1.5px;
+      }
+
+      /* PREÇO */
+
+      .pagina-produto #preco {
+        margin: 18px 0 8px;
+
+        color: #9b32ff;
+
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      /* TEXTO AUXILIAR */
+
+      .pagina-produto .produto-pagamento {
+        color: #a7a7b2;
+
+        font-size: 13px;
+
+        margin-bottom: 30px;
+      }
+
+      /* DIVISOR */
+
+      .pagina-produto .produto-divisor {
+        width: 100%;
+        height: 1px;
+
+        background: #2b2b34;
+
+        margin: 5px 0 28px;
+      }
+
+      /* =========================================================
+   OPÇÕES
+========================================================= */
+
+      .pagina-produto .area-opcao {
+        margin-bottom: 26px;
+      }
+
+      .pagina-produto .area-opcao h4 {
+        margin: 0 0 12px;
+
+        color: #ffffff;
+
+        font-size: 14px;
+      }
+
+      /* =========================================================
+   CORES
+========================================================= */
+
+      .pagina-produto .cores {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+      }
+
+      .pagina-produto .cor {
+        width: 34px;
+        height: 34px;
+
+        border-radius: 50%;
+
+        border: 3px solid #393943;
+
+        cursor: pointer;
+
+        position: relative;
+
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .pagina-produto .cor:hover {
+        transform: scale(1.1);
+      }
+
+      .pagina-produto .cor.selecionada {
+        border-color: #9237ff;
+
+        box-shadow: 0 0 0 3px rgba(146, 55, 255, 0.14);
+      }
+
+      .pagina-produto .cor-preto {
+        background: #090909;
+      }
+
+      .pagina-produto .cor-branco {
+        background: #ffffff;
+      }
+
+      .pagina-produto .cor-azul {
+        background: #174cbf;
+      }
+
+      /* =========================================================
+   TAMANHOS
+========================================================= */
+
+      .pagina-produto .tamanhos {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+      }
+
+      .pagina-produto .tamanhos button {
+        min-width: 62px;
+        height: 45px;
+
+        border-radius: 10px;
+
+        border: 1px solid #353540;
+
+        background: #0b0b0f;
+
+        color: white;
+
+        font-weight: 800;
+
+        cursor: pointer;
+
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .pagina-produto .tamanhos button:hover {
+        border-color: #8734f5;
+
+        transform: translateY(-2px);
+      }
+
+      .pagina-produto .tamanhos button.selecionado {
+        background: #832cff;
+
+        border-color: #832cff;
+      }
+
+      /* =========================================================
+   BOTÕES
+========================================================= */
+
+      .pagina-produto .botoes-produto {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+
+        margin-top: 8px;
+      }
+
+      .pagina-produto .btn-add-carrinho,
+      .pagina-produto .btn-comprar-agora {
+        min-height: 55px;
+
+        border-radius: 11px;
+
+        font-weight: 800;
+        font-size: 14px;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .pagina-produto .btn-add-carrinho {
+        background: #09090d;
+
+        color: #ffffff;
+
+        border: 1px solid #373741;
+      }
+
+      .pagina-produto .btn-add-carrinho:hover {
+        border-color: #8b32ff;
+
+        transform: translateY(-2px);
+      }
+
+      .pagina-produto .btn-comprar-agora {
+        border: none;
+
+        color: white;
+
+        background: linear-gradient(135deg, #6f20ff, #a642ff);
+
+        box-shadow: 0 10px 30px rgba(127, 37, 255, 0.24);
+      }
+
+      .pagina-produto .btn-comprar-agora:hover {
+        transform: translateY(-2px);
+
+        box-shadow: 0 14px 35px rgba(127, 37, 255, 0.35);
+      }
+
+      /* =========================================================
+   BENEFÍCIOS INTERNOS
+========================================================= */
+
+      .pagina-produto .produto-vantagens {
+        margin-top: 32px;
+
+        padding-top: 25px;
+
+        border-top: 1px solid #2d2d35;
+
+        display: grid;
+
+        gap: 16px;
+      }
+
+      .pagina-produto .produto-vantagem {
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+      }
+
+      .pagina-produto .produto-vantagem i {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 10px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(132, 45, 255, 0.12);
+
+        color: #963dff;
+
+        font-size: 19px;
+      }
+
+      .pagina-produto .produto-vantagem strong {
+        display: block;
+
+        font-size: 13px;
+      }
+
+      .pagina-produto .produto-vantagem span {
+        display: block;
+
+        color: #92929e;
+
+        font-size: 11px;
+
+        margin-top: 2px;
+      }
+
+      /* =========================================================
+   FAIXA INFERIOR
+========================================================= */
+
+      .pagina-produto .beneficios-produto-page {
+        width: 100%;
+
+        margin-top: auto;
+
+        border-top: 1px solid #25252d;
+
+        border-bottom: 1px solid #25252d;
+
+        background: #111116;
+
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .pagina-produto .beneficio-produto-page {
+        min-height: 105px;
+
+        padding: 20px 30px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 13px;
+
+        border-right: 1px solid #292931;
+      }
+
+      .pagina-produto .beneficio-produto-page:last-child {
+        border-right: none;
+      }
+
+      .pagina-produto .beneficio-produto-page i {
+        color: #9238ff;
+
+        font-size: 25px;
+      }
+
+      .pagina-produto .beneficio-produto-page strong {
+        display: block;
+
+        color: white;
+
+        font-size: 13px;
+      }
+
+      .pagina-produto .beneficio-produto-page span {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #8f8f9b;
+
+        font-size: 11px;
+      }
+
+      /* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+      @media (max-width: 950px) {
+        .pagina-produto .produto-page {
+          grid-template-columns: 1fr;
+
+          width: min(760px, calc(100% - 30px));
+
+          gap: 25px;
+
+          margin-top: 30px;
+        }
+
+        .pagina-produto .imagem-principal-box {
+          height: 530px;
+        }
+
+        .pagina-produto .produto-info-card {
+          padding: 35px;
+        }
+
+        .pagina-produto .beneficios-produto-page {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pagina-produto .beneficio-produto-page {
+          border-bottom: 1px solid #292931;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .pagina-produto .produto-page {
+          width: calc(100% - 22px);
+
+          margin-top: 20px;
+        }
+
+        .pagina-produto .imagem-principal-box {
+          height: 390px;
+
+          padding: 20px;
+
+          border-radius: 18px;
+        }
+
+        .pagina-produto .miniaturas-produto img {
+          width: 75px;
+          height: 75px;
+        }
+
+        .pagina-produto .produto-info-card {
+          padding: 25px 20px;
+
+          border-radius: 18px;
+        }
+
+        .pagina-produto #nome {
+          font-size: 32px;
+        }
+
+        .pagina-produto #preco {
+          font-size: 28px;
+        }
+
+        .pagina-produto .botoes-produto {
+          grid-template-columns: 1fr;
+        }
+
+        .pagina-produto .beneficios-produto-page {
+          grid-template-columns: 1fr;
+        }
+
+        .pagina-produto .beneficio-produto-page {
+          justify-content: flex-start;
+
+          padding-left: 35px;
+
+          border-right: none;
+        }
+      }
+    

@@ -21,3 +21,12 @@ backend/.env
 # Aplicativos compilados
 **/*.apk
 
+
+# Protecao adicional
+**/secrets.json
+**/*.bak
+**/*.pem
+**/*.mdf
+**/*.ldf
+**/*.bacpac
+**/*.bkp

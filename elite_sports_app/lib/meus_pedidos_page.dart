@@ -1,3 +1,4 @@
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -15,7 +16,7 @@ class MeusPedidosPage extends StatefulWidget {
 
 class _MeusPedidosPageState extends State<MeusPedidosPage> {
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   static const Color fundo = Color(0xFF0D0D12);
   static const Color topo = Color(0xFF0B0B0F);
@@ -66,7 +67,7 @@ class _MeusPedidosPageState extends State<MeusPedidosPage> {
       final id = Uri.encodeComponent(usuario['id_usuario'].toString());
 
       final resposta = await http
-          .get(Uri.parse('$apiBase/api/pedidos/usuario/$id'))
+          .get(Uri.parse('$apiBase/api/pedidos/usuario/$id'), headers: await SessaoUsuario.headers())
           .timeout(const Duration(seconds: 20));
 
       final dados = jsonDecode(utf8.decode(resposta.bodyBytes));

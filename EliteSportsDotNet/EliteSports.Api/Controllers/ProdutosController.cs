@@ -1,27 +1,11 @@
-
-using EliteSports.Modelos;
 using EliteSports.Negocio;
 using Microsoft.AspNetCore.Mvc;
-
 namespace EliteSports.Api.Controllers;
-
 [ApiController]
 [Route("api/produtos")]
-public class ProdutosController : ControllerBase
+public class ProdutosController(ProdutoServico produtos) : ControllerBase
 {
-    private readonly ProdutoServico _produtoServico;
-
-    public ProdutosController(ProdutoServico produtoServico)
-    {
-        _produtoServico = produtoServico;
-    }
-
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ProdutoConsulta>>> Consultar(
-        [FromQuery] int? idCategoria = null)
-    {
-        var produtos = await _produtoServico.ConsultarAsync(idCategoria);
-
-        return Ok(produtos);
-    }
+    public async Task<IActionResult> Consultar([FromQuery] int? idCategoria = null)
+        => Ok(await produtos.ConsultarAsync(idCategoria));
 }

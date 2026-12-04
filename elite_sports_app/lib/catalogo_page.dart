@@ -1,3 +1,4 @@
+import 'api_config.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -41,7 +42,7 @@ class CatalogoPage extends StatefulWidget {
 
 class _CatalogoPageState extends State<CatalogoPage> {
   static const String apiBase =
-      'https://elite-sports-production.up.railway.app';
+      ApiConfig.baseUrl;
 
   static const Color fundo = Color(0xFF0D0D12);
   static const Color card = Color(0xFF17171C);
@@ -439,7 +440,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
         backgroundColor: const Color(0xFF09090B),
         foregroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        toolbarHeight: 68,
+        toolbarHeight: 56,
         titleSpacing: 18,
 
         // LOGO DA ELITE SPORTS
@@ -499,10 +500,10 @@ class _CatalogoPageState extends State<CatalogoPage> {
 
         // MENU DE CATEGORIAS
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(52),
+          preferredSize: const Size.fromHeight(48),
           child: Container(
             width: double.infinity,
-            height: 52,
+            height: 48,
             decoration: const BoxDecoration(
               color: Color(0xFF101013),
               border: Border(
@@ -525,7 +526,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
                       InkWell(
                         onTap: () => _trocarCategoria(categoria),
                         child: Container(
-                          height: 52,
+                          height: 48,
                           alignment: Alignment.center,
                           padding: const EdgeInsets.symmetric(horizontal: 17),
                           decoration: BoxDecoration(
@@ -579,7 +580,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: celular ? 20 : 50,
-        vertical: celular ? 45 : 65,
+        vertical: celular ? 28 : 40,
       ),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -598,17 +599,17 @@ class _CatalogoPageState extends State<CatalogoPage> {
               letterSpacing: 3,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Text(
             categoriaAtual.toUpperCase(),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,
-              fontSize: celular ? 35 : 48,
+              fontSize: celular ? 30 : 40,
               fontWeight: FontWeight.w900,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 600),
             child: Text(
@@ -628,7 +629,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
 
   Widget construirConteudo() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 35),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1250),
@@ -652,7 +653,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 25),
+              const SizedBox(height: 18),
 
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -680,7 +681,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
 
               if (carregando)
                 const Center(
