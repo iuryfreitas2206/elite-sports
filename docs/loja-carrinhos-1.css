@@ -1,0 +1,37 @@
+
+/* Pop-ups do carrinho Elite Sports: CSS isolado da folha principal */
+dialog.elite-popup {
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 32px));
+  max-width: 440px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid #332b42;
+  border-radius: 22px;
+  padding: 28px;
+  margin: auto;
+  background: #1b1923;
+  color: #f8f6fb;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+  font-family: inherit;
+}
+dialog.elite-popup::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(4px); }
+.elite-popup-cabecalho { display: flex; gap: 13px; align-items: center; margin-bottom: 20px; }
+.elite-popup-icone { color: #9936ff; font-size: 29px; line-height: 1; }
+.elite-popup-icone.sucesso { color: #36da8a; }
+.elite-popup h2 { margin: 0; color: #f9f8fc; font-size: 27px; font-weight: 650; line-height: 1.2; }
+.elite-popup p { margin: 12px 0; color: #ded9e4; font-size: 16px; line-height: 1.5; }
+.elite-popup .elite-popup-destaque { color: #a447ff; font-size: 22px; font-weight: 800; }
+.elite-popup .elite-popup-aviso { margin-top: 22px; color: #a9a2b3; font-size: 14px; }
+.elite-popup-acoes { margin-top: 26px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.elite-popup-acoes button { border: 0; border-radius: 25px; padding: 11px 21px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.elite-popup-acoes .elite-popup-secundario { background: transparent; color: #d7b7ff; }
+.elite-popup-acoes .elite-popup-principal { background: #8525f9; color: white; }
+.elite-popup-acoes .elite-popup-principal:hover { background: #9c49ff; }
+.elite-popup-acoes button:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 480px) {
+  dialog.elite-popup { padding: 24px 20px; }
+  .elite-popup h2 { font-size: 24px; }
+  .elite-popup-acoes { gap: 7px; }
+  .elite-popup-acoes button { padding: 11px 15px; }
+}

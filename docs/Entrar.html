@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar - Elite Sports</title>
+
+    <!-- Link para o CSS da página -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Link para os ícones RemixIcon -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  <script src="./js/pages-local.js"></script></head>
+
+  <body>
+    <!-- Cabeçalho da página -->
+    <header class="topo">
+      <!-- Logo da loja, clicável para ir para a página inicial -->
+      <div
+        class="logo"
+        onclick="window.location.href = 'index.html'"
+        style="cursor: pointer"
+      >
+        <img src="./img/logo.png" class="logo-img" />
+        <span class="logo-text">Elite <strong>Sports</strong></span>
+      </div>
+
+      <!-- Área de ações do usuário -->
+      <div class="acoes">
+        <!-- Botão de voltar para a página anterior -->
+        <span onclick="history.back()">
+          <i class="ri-arrow-left-line"></i> Voltar
+        </span>
+
+        <!-- Botão para ir para a página inicial -->
+        <span onclick="window.location.href = 'index.html'">
+          <i class="ri-home-line"></i> Início
+        </span>
+
+        <!-- Área do usuário: mostra "Login" se não estiver logado ou nome do usuário quando logado -->
+        <div class="conta-dropdown">
+          <span id="usuarioLogadoNome" onclick="handleUsuarioClick()">
+            <i class="ri-user-line"></i> <span id="nomeUsuario">Login</span>
+            <i
+              class="ri-arrow-down-s-line"
+              id="setaDropdown"
+              style="display: none"
+            ></i>
+            <!-- seta para abrir o menu -->
+          </span>
+
+          <!-- Menu dropdown do usuário (minha conta, meus pedidos, sair) -->
+          <div id="dropdownMenu" class="dropdown-content">
+            <button onclick="mostrarMinhaConta()">Minha Conta</button>
+            <button onclick="mostrarMeusPedidos()">Meus Pedidos</button>
+            <button onclick="sair()">Sair da conta</button>
+          </div>
+        </div>
+
+        <!-- Carrinho de compras sempre por último -->
+        <div class="carrinho" onclick="window.location.href = 'carrinhos.html'">
+          <i class="ri-shopping-cart-line"></i>
+          <span id="contador">0</span>
+          <!-- quantidade de itens no carrinho -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu de navegação principal -->
+    <nav class="menu">
+      <a href="index.html">Início</a>
+      <a href="camisetas.html">Camisetas</a>
+      <a href="shorts.html">Shorts</a>
+    </nav>
+
+    <!-- Área de login e cadastro -->
+    <section class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <img src="./img/logo.png" />
+          <span style="color: #ffffff !important">
+            Elite <strong style="color: #7c2cff !important">Sports</strong>
+          </span>
+        </div>
+
+        <!-- Botões para alternar entre login e cadastro -->
+        <div class="abas-login">
+          <button id="btnLogin" class="aba-ativa" onclick="mostrarLogin()">
+            Entrar
+          </button>
+
+          <button id="btnCadastro" onclick="mostrarCadastro()">
+            Cadastrar
+          </button>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="boxLogin">
+          <h2>Bem-vindo de volta</h2>
+
+          <p class="login-subtitulo">Entre na sua conta Elite Sports</p>
+
+          <label>E-mail</label>
+
+          <div class="campo-input">
+            <i class="ri-mail-line"></i>
+
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Digite seu e-mail"
+            />
+          </div>
+
+          <label>Senha</label>
+
+          <div class="campo-senha campo-input">
+            <i class="ri-lock-line"></i>
+
+            <input
+              type="password"
+              id="loginSenha"
+              placeholder="Digite sua senha"
+            />
+
+            <i
+              class="ri-eye-line olho"
+              onclick="mostrarOcultarSenha('loginSenha', this)"
+            >
+            </i>
+          </div>
+
+          <button class="btn-principal" onclick="fazerLogin()">Entrar</button>
+
+          <button class="btn-laranja" onclick="mostrarRedefinirSenha()">
+            Esqueci minha senha
+          </button>
+        </div>
+
+        <!-- CADASTRO -->
+        <div id="boxCadastro" style="display: none">
+          <h2>Criar conta</h2>
+
+          <p class="login-subtitulo">
+            Faça seu cadastro e compre seus produtos
+          </p>
+
+          <label>Nome</label>
+
+          <div class="campo-input">
+            <i class="ri-user-line"></i>
+
+            <input
+              type="text"
+              id="cadastroNome"
+              placeholder="Digite seu nome"
+            />
+          </div>
+
+          <label>E-mail</label>
+
+          <div class="campo-input">
+            <i class="ri-mail-line"></i>
+
+            <input
+              type="email"
+              id="cadastroEmail"
+              placeholder="Digite seu e-mail"
+            />
+          </div>
+
+          <label>CPF</label>
+
+          <div class="campo-input">
+            <i class="ri-bank-card-line"></i>
+
+            <input
+              type="text"
+              id="cadastroCPF"
+              placeholder="Digite seu CPF"
+              maxlength="14"
+              oninput="formatarCPF(this)"
+            />
+          </div>
+
+          <label>Senha</label>
+
+          <div class="campo-senha campo-input">
+            <i class="ri-lock-line"></i>
+
+            <input
+              type="password"
+              id="cadastroSenha"
+              placeholder="Crie uma senha"
+            />
+
+            <i
+              class="ri-eye-line olho"
+              onclick="mostrarOcultarSenha('cadastroSenha', this)"
+            >
+            </i>
+          </div>
+
+          <label>Confirmar senha</label>
+
+          <div class="campo-senha campo-input">
+            <i class="ri-lock-line"></i>
+
+            <input
+              type="password"
+              id="cadastroConfirmarSenha"
+              placeholder="Repita a senha"
+            />
+
+            <i
+              class="ri-eye-line olho"
+              onclick="mostrarOcultarSenha('cadastroConfirmarSenha', this)"
+            >
+            </i>
+          </div>
+
+          <button class="btn-principal" onclick="cadastrarUsuario()">
+            Cadastrar
+          </button>
+        </div>
+
+        <!-- REDEFINIR SENHA -->
+        <div
+          class="redefinir-senha"
+          id="boxRedefinirSenha"
+          style="display: none"
+        >
+          <h2>Redefinir Senha</h2>
+
+          <div id="emailStep">
+            <label>E-mail cadastrado</label>
+
+            <input
+              type="email"
+              id="emailRedefinir"
+              placeholder="Digite seu e-mail"
+            />
+
+            <button onclick="verificarEmailRedefinir()">Confirmar</button>
+
+            <p id="mensagemRedefinir"></p>
+          </div>
+
+          <div id="senhaStep" style="display: none">
+            <p id="avisoCodigo">Digite o código recebido por e-mail.</p>
+
+            <label>Código de verificação</label>
+            <input
+              type="text"
+              id="codigoRedefinir"
+              placeholder="Digite os 6 números"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+            />
+
+            <label>Nova senha</label>
+            <input
+              type="password"
+              id="novaSenha"
+              placeholder="Nova senha"
+              autocomplete="new-password"
+            />
+
+            <label>Confirmar senha</label>
+            <input
+              type="password"
+              id="confirmarNovaSenha"
+              placeholder="Repita a senha"
+              autocomplete="new-password"
+            />
+
+            <button onclick="atualizarSenha()">Redefinir Senha</button>
+
+            <p id="mensagemNovaSenha"></p>
+          </div>
+
+          <button onclick="voltarLogin()">Voltar para login</button>
+        </div>
+
+        <p id="mensagemLogin"></p>
+      </div>
+    </section>
+
+    <script src="./js/loja-entrar-1.js"></script>
+  </body>
+</html>

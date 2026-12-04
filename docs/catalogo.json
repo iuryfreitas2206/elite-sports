@@ -1,0 +1,694 @@
+[
+    {
+        "id_produto":  1,
+        "nome":  "Camiseta Dry Fit",
+        "descricao":  "Camiseta esportiva Dry Fit",
+        "preco":  99.90,
+        "ativo":  true,
+        "imagem":  "./img/camiseta-dryfit/DryFit-azul-1.png",
+        "categoria":  "Camisetas",
+        "variacoes":  [
+                          {
+                              "id_variacao":  1,
+                              "id_produto":  1,
+                              "cor":  "azul",
+                              "tamanho":  "P",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  2,
+                              "id_produto":  1,
+                              "cor":  "azul",
+                              "tamanho":  "M",
+                              "estoque":  23,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  3,
+                              "id_produto":  1,
+                              "cor":  "azul",
+                              "tamanho":  "G",
+                              "estoque":  29,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  4,
+                              "id_produto":  1,
+                              "cor":  "azul",
+                              "tamanho":  "GG",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  5,
+                              "id_produto":  1,
+                              "cor":  "branco",
+                              "tamanho":  "P",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  6,
+                              "id_produto":  1,
+                              "cor":  "branco",
+                              "tamanho":  "M",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  7,
+                              "id_produto":  1,
+                              "cor":  "branco",
+                              "tamanho":  "G",
+                              "estoque":  29,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  8,
+                              "id_produto":  1,
+                              "cor":  "branco",
+                              "tamanho":  "GG",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  9,
+                              "id_produto":  1,
+                              "cor":  "preto",
+                              "tamanho":  "P",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  10,
+                              "id_produto":  1,
+                              "cor":  "preto",
+                              "tamanho":  "M",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  11,
+                              "id_produto":  1,
+                              "cor":  "preto",
+                              "tamanho":  "G",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  12,
+                              "id_produto":  1,
+                              "cor":  "preto",
+                              "tamanho":  "GG",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-dryfit/DryFit-preta-1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  2,
+        "nome":  "Camiseta Treino",
+        "descricao":  "Camiseta esportiva para treino",
+        "preco":  89.90,
+        "ativo":  true,
+        "imagem":  "./img/camiseta-treino/Camiseta treino-preta-1.png",
+        "categoria":  "Camisetas",
+        "variacoes":  [
+                          {
+                              "id_variacao":  13,
+                              "id_produto":  2,
+                              "cor":  "preto",
+                              "tamanho":  "P",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  14,
+                              "id_produto":  2,
+                              "cor":  "preto",
+                              "tamanho":  "M",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  15,
+                              "id_produto":  2,
+                              "cor":  "preto",
+                              "tamanho":  "G",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  16,
+                              "id_produto":  2,
+                              "cor":  "preto",
+                              "tamanho":  "GG",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  35,
+                              "id_produto":  2,
+                              "cor":  "azul",
+                              "tamanho":  "P",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-azul-3.png"
+                          },
+                          {
+                              "id_variacao":  36,
+                              "id_produto":  2,
+                              "cor":  "azul",
+                              "tamanho":  "M",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-azul-3.png"
+                          },
+                          {
+                              "id_variacao":  37,
+                              "id_produto":  2,
+                              "cor":  "azul",
+                              "tamanho":  "G",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-azul-3.png"
+                          },
+                          {
+                              "id_variacao":  38,
+                              "id_produto":  2,
+                              "cor":  "azul",
+                              "tamanho":  "GG",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-azul-3.png"
+                          },
+                          {
+                              "id_variacao":  42,
+                              "id_produto":  2,
+                              "cor":  "branco",
+                              "tamanho":  "P",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  43,
+                              "id_produto":  2,
+                              "cor":  "branco",
+                              "tamanho":  "M",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  44,
+                              "id_produto":  2,
+                              "cor":  "branco",
+                              "tamanho":  "G",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  45,
+                              "id_produto":  2,
+                              "cor":  "branco",
+                              "tamanho":  "GG",
+                              "estoque":  30,
+                              "imagem":  "./img/camiseta-treino/Camiseta treino-branca-1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  3,
+        "nome":  "Regata Fitness",
+        "descricao":  "Regata esportiva para treino",
+        "preco":  69.90,
+        "ativo":  true,
+        "imagem":  "./img/regata/regata-Preta-1.png",
+        "categoria":  "Camisetas",
+        "variacoes":  [
+                          {
+                              "id_variacao":  17,
+                              "id_produto":  3,
+                              "cor":  "preto",
+                              "tamanho":  "P",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Preta-1.png"
+                          },
+                          {
+                              "id_variacao":  18,
+                              "id_produto":  3,
+                              "cor":  "preto",
+                              "tamanho":  "M",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Preta-1.png"
+                          },
+                          {
+                              "id_variacao":  19,
+                              "id_produto":  3,
+                              "cor":  "preto",
+                              "tamanho":  "G",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Preta-1.png"
+                          },
+                          {
+                              "id_variacao":  20,
+                              "id_produto":  3,
+                              "cor":  "preto",
+                              "tamanho":  "GG",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Preta-1.png"
+                          },
+                          {
+                              "id_variacao":  49,
+                              "id_produto":  3,
+                              "cor":  "azul",
+                              "tamanho":  "P",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  50,
+                              "id_produto":  3,
+                              "cor":  "azul",
+                              "tamanho":  "M",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  51,
+                              "id_produto":  3,
+                              "cor":  "azul",
+                              "tamanho":  "G",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  52,
+                              "id_produto":  3,
+                              "cor":  "azul",
+                              "tamanho":  "GG",
+                              "estoque":  19,
+                              "imagem":  "./img/regata/regata-azul-1.png"
+                          },
+                          {
+                              "id_variacao":  56,
+                              "id_produto":  3,
+                              "cor":  "branco",
+                              "tamanho":  "P",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Branca-1.png"
+                          },
+                          {
+                              "id_variacao":  57,
+                              "id_produto":  3,
+                              "cor":  "branco",
+                              "tamanho":  "M",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Branca-1.png"
+                          },
+                          {
+                              "id_variacao":  58,
+                              "id_produto":  3,
+                              "cor":  "branco",
+                              "tamanho":  "G",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Branca-1.png"
+                          },
+                          {
+                              "id_variacao":  59,
+                              "id_produto":  3,
+                              "cor":  "branco",
+                              "tamanho":  "GG",
+                              "estoque":  20,
+                              "imagem":  "./img/regata/regata-Branca-1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  4,
+        "nome":  "Short Esportivo",
+        "descricao":  "Short esportivo para treino e academia",
+        "preco":  79.90,
+        "ativo":  true,
+        "imagem":  "./img/short-esportivo/Short-Azul-1.png",
+        "categoria":  "Shorts",
+        "variacoes":  [
+                          {
+                              "id_variacao":  21,
+                              "id_produto":  4,
+                              "cor":  "azul",
+                              "tamanho":  "P",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Azul-1.png"
+                          },
+                          {
+                              "id_variacao":  22,
+                              "id_produto":  4,
+                              "cor":  "azul",
+                              "tamanho":  "M",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Azul-1.png"
+                          },
+                          {
+                              "id_variacao":  23,
+                              "id_produto":  4,
+                              "cor":  "azul",
+                              "tamanho":  "G",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Azul-1.png"
+                          },
+                          {
+                              "id_variacao":  24,
+                              "id_produto":  4,
+                              "cor":  "azul",
+                              "tamanho":  "GG",
+                              "estoque":  24,
+                              "imagem":  "./img/short-esportivo/Short-Azul-1.png"
+                          },
+                          {
+                              "id_variacao":  25,
+                              "id_produto":  4,
+                              "cor":  "branco",
+                              "tamanho":  "P",
+                              "estoque":  24,
+                              "imagem":  "./img/short-esportivo/Short-Branco-1.png"
+                          },
+                          {
+                              "id_variacao":  26,
+                              "id_produto":  4,
+                              "cor":  "branco",
+                              "tamanho":  "M",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Branco-1.png"
+                          },
+                          {
+                              "id_variacao":  27,
+                              "id_produto":  4,
+                              "cor":  "branco",
+                              "tamanho":  "G",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Branco-1.png"
+                          },
+                          {
+                              "id_variacao":  28,
+                              "id_produto":  4,
+                              "cor":  "branco",
+                              "tamanho":  "GG",
+                              "estoque":  24,
+                              "imagem":  "./img/short-esportivo/Short-Branco-1.png"
+                          },
+                          {
+                              "id_variacao":  29,
+                              "id_produto":  4,
+                              "cor":  "preto",
+                              "tamanho":  "P",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Preto-1.png"
+                          },
+                          {
+                              "id_variacao":  30,
+                              "id_produto":  4,
+                              "cor":  "preto",
+                              "tamanho":  "M",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Preto-1.png"
+                          },
+                          {
+                              "id_variacao":  31,
+                              "id_produto":  4,
+                              "cor":  "preto",
+                              "tamanho":  "G",
+                              "estoque":  22,
+                              "imagem":  "./img/short-esportivo/Short-Preto-1.png"
+                          },
+                          {
+                              "id_variacao":  32,
+                              "id_produto":  4,
+                              "cor":  "preto",
+                              "tamanho":  "GG",
+                              "estoque":  25,
+                              "imagem":  "./img/short-esportivo/Short-Preto-1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  5,
+        "nome":  "Bola Elite Stars",
+        "descricao":  "Bola esportiva Elite Stars",
+        "preco":  179.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Bola_futebol_2.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  33,
+                              "id_produto":  5,
+                              "cor":  "Única",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Bola_futebol_2.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  6,
+        "nome":  "Bola Elite Nations",
+        "descricao":  "Bola esportiva Elite Nations",
+        "preco":  159.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Bola_futebol_1.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  34,
+                              "id_produto":  6,
+                              "cor":  "Única",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Bola_futebol_1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  7,
+        "nome":  "Bola Elite Pro",
+        "descricao":  "Bola esportiva Elite Pro",
+        "preco":  129.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Bola_futebol_3.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  63,
+                              "id_produto":  7,
+                              "cor":  "Única",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Bola_futebol_3.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  8,
+        "nome":  "Garrafa Esportiva Elite 750ml",
+        "descricao":  "Garrafa esportiva Elite 750ml",
+        "preco":  79.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Garrafa_preta_1.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  64,
+                              "id_produto":  8,
+                              "cor":  "preto",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Garrafa_preta_1.png"
+                          },
+                          {
+                              "id_variacao":  65,
+                              "id_produto":  8,
+                              "cor":  "azul",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Garrafa_azul_1.png"
+                          },
+                          {
+                              "id_variacao":  66,
+                              "id_produto":  8,
+                              "cor":  "branco",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Garrafa_branca_1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  9,
+        "nome":  "Bolsa Esportiva Elite",
+        "descricao":  "Bolsa esportiva Elite",
+        "preco":  149.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Bolsa_preta_1.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  67,
+                              "id_produto":  9,
+                              "cor":  "preto",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Bolsa_preta_1.png"
+                          },
+                          {
+                              "id_variacao":  68,
+                              "id_produto":  9,
+                              "cor":  "azul",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Bolsa_azul_1.png"
+                          },
+                          {
+                              "id_variacao":  69,
+                              "id_produto":  9,
+                              "cor":  "branco",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Bolsa_branca_1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  10,
+        "nome":  "Mochila Esportiva Elite",
+        "descricao":  "Mochila esportiva Elite",
+        "preco":  189.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Mochila_preta_1.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  70,
+                              "id_produto":  10,
+                              "cor":  "preto",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Mochila_preta_1.png"
+                          },
+                          {
+                              "id_variacao":  71,
+                              "id_produto":  10,
+                              "cor":  "azul",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Mochila_azul_1.png"
+                          },
+                          {
+                              "id_variacao":  72,
+                              "id_produto":  10,
+                              "cor":  "branco",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Mochila_branca_1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  11,
+        "nome":  "Meia Esportiva Elite",
+        "descricao":  "Meia esportiva Elite",
+        "preco":  39.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/Meia_preta_1.png",
+        "categoria":  "Acessórios",
+        "variacoes":  [
+                          {
+                              "id_variacao":  73,
+                              "id_produto":  11,
+                              "cor":  "preto",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Meia_preta_1.png"
+                          },
+                          {
+                              "id_variacao":  74,
+                              "id_produto":  11,
+                              "cor":  "branco",
+                              "tamanho":  null,
+                              "estoque":  25,
+                              "imagem":  "./img/acessorios/Meia_branca_1.png"
+                          }
+                      ]
+    },
+    {
+        "id_produto":  12,
+        "nome":  "Chuteira Elite Speed",
+        "descricao":  null,
+        "preco":  249.90,
+        "ativo":  true,
+        "imagem":  "./img/acessorios/chuteira-preta-1.png",
+        "categoria":  "Shorts",
+        "variacoes":  [
+                          {
+                              "id_variacao":  75,
+                              "id_produto":  12,
+                              "cor":  "preto",
+                              "tamanho":  "40",
+                              "estoque":  10,
+                              "imagem":  "./img/acessorios/chuteira-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  76,
+                              "id_produto":  12,
+                              "cor":  "preto",
+                              "tamanho":  "41",
+                              "estoque":  10,
+                              "imagem":  "./img/acessorios/chuteira-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  77,
+                              "id_produto":  12,
+                              "cor":  "preto",
+                              "tamanho":  "42",
+                              "estoque":  9,
+                              "imagem":  "./img/acessorios/chuteira-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  78,
+                              "id_produto":  12,
+                              "cor":  "preto",
+                              "tamanho":  "43",
+                              "estoque":  10,
+                              "imagem":  "./img/acessorios/chuteira-preta-1.png"
+                          },
+                          {
+                              "id_variacao":  79,
+                              "id_produto":  12,
+                              "cor":  "branco",
+                              "tamanho":  "40",
+                              "estoque":  7,
+                              "imagem":  "./img/acessorios/chuteira-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  80,
+                              "id_produto":  12,
+                              "cor":  "branco",
+                              "tamanho":  "41",
+                              "estoque":  10,
+                              "imagem":  "./img/acessorios/chuteira-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  81,
+                              "id_produto":  12,
+                              "cor":  "branco",
+                              "tamanho":  "42",
+                              "estoque":  9,
+                              "imagem":  "./img/acessorios/chuteira-branca-1.png"
+                          },
+                          {
+                              "id_variacao":  82,
+                              "id_produto":  12,
+                              "cor":  "branco",
+                              "tamanho":  "43",
+                              "estoque":  10,
+                              "imagem":  "./img/acessorios/chuteira-branca-1.png"
+                          }
+                      ]
+    }
+]

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Meus Pedidos - Elite Sports</title>
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./loja-meus-pedidos-1.css">
+  <script src="./js/pages-local.js"></script></head>
+
+  <body>
+    <div class="painel-conta pagina-pedidos">
+      <!-- =====================================================
+         TOPO
+         ===================================================== -->
+
+      <header class="painel-topo">
+        <div class="painel-usuario">
+          <i class="ri-user-line"></i>
+
+          <strong id="nomeTopo"> Usuário </strong>
+        </div>
+
+        <div class="painel-acoes-topo">
+          <span onclick="history.back()">
+            <i class="ri-arrow-left-line"></i>
+            Voltar
+          </span>
+
+          <span onclick="window.location.href = 'index.html'">
+            <i class="ri-home-line"></i>
+            Início
+          </span>
+        </div>
+      </header>
+
+      <!-- =====================================================
+         LAYOUT
+         ===================================================== -->
+
+      <div class="painel-layout">
+        <!-- =================================================
+             MENU
+             ================================================= -->
+
+        <aside class="painel-menu">
+          <a href="minha-conta.html" class="menu-conta">
+            <i class="ri-user-line"></i>
+
+            Minha conta
+          </a>
+
+          <a href="meus-pedidos.html" class="menu-conta ativo">
+            <i class="ri-shopping-bag-line"></i>
+
+            Meus pedidos
+          </a>
+
+          <button class="btn-sair-conta" onclick="sairConta()">
+            <i class="ri-logout-box-line"></i>
+
+            Sair da conta
+          </button>
+        </aside>
+
+        <!-- =================================================
+             CONTEÚDO
+             ================================================= -->
+
+        <main class="painel-conteudo">
+          <div class="painel-cabecalho">
+            <div>
+              <h1>Meus pedidos</h1>
+
+              <p>Acompanhe seus pedidos realizados.</p>
+            </div>
+          </div>
+
+          <section class="pedidos-card" id="listaPedidos"></section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./js/loja-meus-pedidos-1.js"></script>
+  </body>
+</html>

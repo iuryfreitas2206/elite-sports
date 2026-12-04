@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho</title>
+<link rel="stylesheet" href="./style.css">
+
+<!-- Ícones da biblioteca RemixIcon -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<link rel="stylesheet" href="./loja-carrinhos-1.css">
+<script src="./js/pages-local.js"></script></head>
+
+<body>
+
+<header class="topo">
+
+    <!-- LOGO: ao clicar volta para a página inicial -->
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+        <img src="./img/logo.png" class="logo-img">
+        <span class="logo-text">Elite <strong>Sports</strong></span>
+    </div>
+
+    <div class="acoes">
+        <!-- Botão voltar -->
+        <span onclick="history.back()">
+            <i class="ri-arrow-left-line"></i> Voltar
+        </span>
+
+        <!-- Botão início -->
+        <span onclick="window.location.href='index.html'">
+            <i class="ri-home-line"></i> Início
+        </span>
+
+        <!-- DROPDOWN DO USUÁRIO -->
+        <div class="conta-dropdown">
+            <!-- Área clicável do usuário -->
+            <span id="usuarioLogadoNome" onclick="handleUsuarioClick()">
+                <i class="ri-user-line"></i> <span id="nomeUsuario">Login</span>
+                <i class="ri-arrow-down-s-line" id="setaDropdown" style="display:none"></i>
+            </span>
+
+            <!-- Menu dropdown com opções -->
+        <div id="dropdownMenu" class="dropdown-content">
+            <button onclick="window.location.href='minha-conta.html'">Minha Conta</button>
+            <button onclick="window.location.href='meus-pedidos.html'">Meus Pedidos</button>
+            <button onclick="sair()">Sair da conta</button>
+        </div>
+        </div>
+
+        <!-- Ícone do carrinho sempre por último -->
+        <div class="carrinho" onclick="window.location.href='carrinhos.html'">
+            <i class="ri-shopping-cart-line"></i>
+            <span id="contador">0</span> <!-- quantidade de itens -->
+        </div>
+    </div>
+
+</header>
+
+<!-- BANNER CARRINHO -->
+<section class="banner-carrinho">
+
+    <div class="banner-carrinho-texto">
+
+        <span>ELITE SPORTS</span>
+
+        <h1>Meu Carrinho</h1>
+        <p>Confira seus produtos e finalize sua compra.</p>
+
+    </div>
+
+
+    <div class="banner-carrinho-logo">
+
+        <img src="./img/logo.png">
+
+    </div>
+
+</section>
+
+
+    <div class="carrinho-layout">
+
+        <!-- LADO ESQUERDO -->
+        <section class="carrinho-conteudo">
+
+            <!-- Carrinho vazio -->
+            <div id="carrinhoVazio" class="carrinho-vazio">
+
+                <div class="carrinho-vazio-icone">
+                    <i class="ri-shopping-cart-2-line"></i>
+                </div>
+
+                <h2>Seu carrinho está vazio</h2>
+
+                <p>
+                    Parece que você ainda não adicionou nenhum produto
+                    no seu carrinho.
+                </p>
+
+                <button
+                    class="btn-continuar"
+                    onclick="window.location.href='index.html'">
+
+                    <i class="ri-shopping-bag-line"></i>
+                    Continuar comprando
+
+                </button>
+
+            </div>
+
+
+            <!-- Lista de produtos -->
+            <div id="lista" class="lista-carrinho"></div>
+
+
+            <!-- Rodapé da lista quando houver produtos -->
+            <div id="acoesCarrinho" class="acoes-carrinho">
+
+                <button
+                    class="btn-limpar"
+                    onclick="limparCarrinho()">
+
+                    <i class="ri-delete-bin-line"></i>
+                    Limpar Carrinho
+
+                </button>
+
+                <button
+                    class="btn-principal btn-finalizar-lista"
+                    onclick="finalizarCompra()">
+
+                    <i class="ri-shopping-bag-line"></i>
+                    Finalizar Compra
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="mensagemCompra"
+                class="mensagem-compra">
+            </div>
+
+        </section>
+
+
+        <!-- RESUMO -->
+        <aside class="resumo-pedido">
+
+            <h2>Resumo do pedido</h2>
+
+
+            <div class="resumo-linha">
+                <span id="resumoQuantidade">
+                    Produtos (0)
+                </span>
+
+                <span id="resumoProdutos">
+                    R$ 0,00
+                </span>
+            </div>
+
+
+            <div class="resumo-linha">
+                <span>Frete</span>
+                <span id="resumoFrete">R$ 0,00</span>
+            </div>
+
+
+            <div class="resumo-divisor"></div>
+
+
+            <div class="resumo-total">
+
+                <strong>Total</strong>
+
+                <strong id="total">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <button
+                id="btnFinalizarResumo"
+                class="btn-principal resumo-finalizar"
+                onclick="finalizarCompra()">
+
+                <i class="ri-lock-line"></i>
+                Finalizar Compra
+
+            </button>
+
+
+            <button
+                class="resumo-continuar"
+                onclick="window.location.href='index.html'">
+
+                <i class="ri-arrow-left-line"></i>
+                Continuar Comprando
+
+            </button>
+
+
+            <!-- BENEFÍCIOS -->
+            <div class="resumo-beneficios">
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icone">
+                        <i class="ri-shield-check-line"></i>
+                    </div>
+
+                    <div>
+                        <strong>Compra 100% segura</strong>
+                        <span>Seus dados protegidos</span>
+                    </div>
+
+                </div>
+
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icone">
+                        <i class="ri-truck-line"></i>
+                    </div>
+
+                    <div>
+                        <strong>Entrega para todo o Brasil</strong>
+                        <span>Receba onde estiver</span>
+                    </div>
+
+                </div>
+
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icone">
+                        <i class="ri-bank-card-line"></i>
+                    </div>
+
+                    <div>
+                        <strong>Diversas formas de pagamento</strong>
+                        <span>Pix, cartão e boleto</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+<!-- ConfirmaÃ§Ã£o da compra: exibe o resumo ANTES de enviar ao Railway -->
+<dialog id="eliteModalConfirmarPedido" class="elite-popup" aria-labelledby="eliteTituloConfirmacao">
+  <div class="elite-popup-cabecalho">
+    <i class="ri-file-list-3-line elite-popup-icone" aria-hidden="true"></i>
+    <h2 id="eliteTituloConfirmacao">Confirmar pedido</h2>
+  </div>
+  <p>Confira os dados antes de finalizar a compra:</p>
+  <p id="eliteModalQuantidade">Quantidade de produtos: 0</p>
+  <p id="eliteModalSubtotal" class="elite-popup-destaque">Subtotal: R$ 0,00</p>
+  <p class="elite-popup-aviso">, Ao confirmar, o pedido será gravado no SQL Server e o estoque será reduzido. Esta etapa não processa pagamento nem calcula frete.</p>
+  <div class="elite-popup-acoes">
+    <button type="button" class="elite-popup-secundario" onclick="document.getElementById('eliteModalConfirmarPedido').close()">Cancelar</button>
+    <button type="button" id="eliteBotaoEnviarPedido" class="elite-popup-principal" onclick="confirmarCompraSite()">Finalizar compra</button>
+  </div>
+</dialog>
+
+<!-- Sucesso: exibido SOMENTE apÃ³s resposta positiva da API -->
+<dialog id="eliteModalSucessoPedido" class="elite-popup" aria-labelledby="eliteTituloSucesso">
+  <div class="elite-popup-cabecalho">
+    <i class="ri-checkbox-circle-line elite-popup-icone sucesso" aria-hidden="true"></i>
+    <h2 id="eliteTituloSucesso">Pedido registrado!</h2>
+  </div>
+  <p id="eliteModalNumeroPedido">Seu pedido foi registrado com sucesso!</p>
+  <p>VocÃª pode acompanhar o registro na pÃ¡gina Meus Pedidos.</p>
+  <div class="elite-popup-acoes">
+    <button type="button" class="elite-popup-secundario" onclick="document.getElementById('eliteModalSucessoPedido').close()">Fechar</button>
+    <button type="button" class="elite-popup-principal" onclick="window.location.href='meus-pedidos.html'">Ver meus pedidos</button>
+  </div>
+</dialog>
+<script src="./js/loja-carrinhos-1.js"></script>
+
+</body>
+</html>

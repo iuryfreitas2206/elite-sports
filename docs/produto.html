@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Produto - Elite Sports</title>
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./loja-produto-1.css">
+  <script src="./js/pages-local.js"></script></head>
+
+  <body class="pagina-produto">
+    <!-- ===================================================== -->
+    <!-- HEADER                                                -->
+    <!-- ===================================================== -->
+
+    <header class="topo">
+      <div
+        class="logo"
+        onclick="window.location.href = 'index.html'"
+        style="cursor: pointer"
+      >
+        <img src="./img/logo.png" class="logo-img" alt="Elite Sports" />
+
+        <span class="logo-text"> Elite <strong>Sports</strong> </span>
+      </div>
+
+      <div class="acoes">
+        <span onclick="history.back()">
+          <i class="ri-arrow-left-line"></i>
+          Voltar
+        </span>
+
+        <span onclick="window.location.href = 'index.html'">
+          <i class="ri-home-line"></i>
+          Início
+        </span>
+
+        <div class="conta-dropdown">
+          <span id="usuarioLogadoNome" onclick="handleUsuarioClick()">
+            <i class="ri-user-line"></i>
+
+            <span id="nomeUsuario"> Login </span>
+
+            <i
+              class="ri-arrow-down-s-line"
+              id="setaDropdown"
+              style="display: none"
+            ></i>
+          </span>
+
+          <div id="dropdownMenu" class="dropdown-content">
+            <button onclick="window.location.href = 'minha-conta.html'">
+              Minha Conta
+            </button>
+
+            <button onclick="window.location.href = 'meus-pedidos.html'">
+              Meus Pedidos
+            </button>
+
+            <button onclick="sair()">Sair da conta</button>
+          </div>
+        </div>
+
+        <div class="carrinho" onclick="window.location.href = 'carrinhos.html'">
+          <i class="ri-shopping-cart-line"></i>
+
+          <span id="contador"> 0 </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- MENU                                                  -->
+    <!-- ===================================================== -->
+
+    <nav class="menu">
+      <a href="index.html"> Início </a>
+
+      <a href="camisetas.html"> Camisetas </a>
+
+      <a href="shorts.html"> Shorts </a>
+
+      <a href="acessorios.html"> Acessórios </a>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- PRODUTO                                               -->
+    <!-- ===================================================== -->
+
+    <main class="produto-page">
+      <!-- ================================================= -->
+      <!-- GALERIA                                          -->
+      <!-- ================================================= -->
+
+      <section class="galeria-produto">
+        <div class="imagem-principal-box">
+          <img id="imagem-principal" src="" alt="Produto Elite Sports" />
+        </div>
+
+        <div class="miniaturas-produto">
+          <img id="img1" onclick="trocarImagem(this)" alt="Imagem 1" />
+
+          <img id="img2" onclick="trocarImagem(this)" alt="Imagem 2" />
+
+          <img id="img3" onclick="trocarImagem(this)" alt="Imagem 3" />
+        </div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- INFORMAÇÕES                                      -->
+      <!-- ================================================= -->
+
+      <section class="produto-info-card">
+        <span class="produto-categoria" id="categoriaProduto">
+          ELITE SPORTS
+        </span>
+
+        <h1 id="nome"></h1>
+
+        <p class="preco" id="preco"></p>
+
+        <div class="produto-pagamento">Produto selecionado • Compra segura</div>
+
+        <div class="produto-divisor"></div>
+
+        <div id="statusEstoque" style="margin-top: 8px; font-size: 14px"></div>
+
+        <!-- ============================================= -->
+        <!-- CORES                                         -->
+        <!-- ============================================= -->
+
+        <div id="area-cores" class="area-opcao">
+          <h4>Cor:</h4>
+
+          <div class="cores" id="listaCores"></div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- TAMANHO                                       -->
+        <!-- ============================================= -->
+
+        <div id="area-tamanhos" class="area-opcao">
+          <h4>Tamanho:</h4>
+
+          <div class="tamanhos" id="listaTamanhos"></div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BOTÕES                                        -->
+        <!-- ============================================= -->
+
+        <div class="botoes-produto">
+          <button class="btn-add-carrinho" onclick="adicionarCarrinho()">
+            <i class="ri-shopping-cart-line"></i>
+
+            Adicionar ao carrinho
+          </button>
+
+          <button class="btn-comprar-agora" onclick="comprarAgora()">
+            Comprar agora
+          </button>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- VANTAGENS                                     -->
+        <!-- ============================================= -->
+
+        <div class="produto-vantagens">
+          <div class="produto-vantagem">
+            <i class="ri-truck-line"></i>
+
+            <div>
+              <strong> Entrega para todo o Brasil </strong>
+
+              <span> Envio seguro para sua região. </span>
+            </div>
+          </div>
+
+          <div class="produto-vantagem">
+            <i class="ri-shield-check-line"></i>
+
+            <div>
+              <strong> Compra segura </strong>
+
+              <span> Seus dados protegidos. </span>
+            </div>
+          </div>
+
+          <div class="produto-vantagem">
+            <i class="ri-bank-card-line"></i>
+
+            <div>
+              <strong> Pagamento facilitado </strong>
+
+              <span> Mais comodidade na sua compra. </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- BENEFÍCIOS                                            -->
+    <!-- ===================================================== -->
+
+    <section class="beneficios-produto-page">
+      <div class="beneficio-produto-page">
+        <i class="ri-truck-line"></i>
+
+        <div>
+          <strong>Entrega para todo o Brasil</strong>
+          <span>Receba com segurança.</span>
+        </div>
+      </div>
+
+      <div class="beneficio-produto-page">
+        <i class="ri-shield-check-line"></i>
+
+        <div>
+          <strong>Compra segura</strong>
+          <span>Seus dados protegidos.</span>
+        </div>
+      </div>
+
+      <div class="beneficio-produto-page">
+        <i class="ri-bank-card-line"></i>
+
+        <div>
+          <strong>Pagamento facilitado</strong>
+          <span>Mais comodidade para comprar.</span>
+        </div>
+      </div>
+
+      <div class="beneficio-produto-page">
+        <i class="ri-customer-service-2-line"></i>
+
+        <div>
+          <strong>Atendimento</strong>
+          <span>Conte com a Elite Sports.</span>
+        </div>
+      </div>
+    </section>
+
+    <script src="./js/loja-produto-1.js"></script>
+  </body>
+</html>
